@@ -77,8 +77,9 @@ table entirely and filter deleted calls on read too. Picked: **stop rewriting**.
   together and audited as one `curate.delete` entry. The flow rewrite (`flows.replaceForSession`)
   stays as it is.
 - **`sessions.graph`:** also returns `deletedLinks`: the session's saved deleted links between visible
-  calls, read from curation. The stored identity (both calls and paths) is enough to render a
-  restore row, so the graph endpoint never needs the unfiltered table. *(Builder's-call note: a
+  calls, read from curation. Curation stores each deleted link whole except its captured `value`
+  (matching uses only the identity fields), so a staged restore can be drawn back on the graph before
+  Save, and the graph endpoint never needs the unfiltered table. *(Builder's-call note: a
   deleted link that a later re-derivation no longer finds still shows as restorable; restoring it is
   harmless and simply removes it from the list.)*
 - **Regression test:** delete a link and save; delete a call and save; the link is still in
