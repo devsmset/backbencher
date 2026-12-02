@@ -42,3 +42,6 @@ recordings/
 
 # Isolated worktrees for feature work
 .worktrees/
+
+# Local graphify knowledge graph (regenerate with /graphify)
+graphify-out/
